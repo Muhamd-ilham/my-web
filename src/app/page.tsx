@@ -175,13 +175,13 @@ export default async function HomePage() {
         <div className="ranking-band">
           <picture className="ranking-scroll-pic" aria-hidden="true">
             <source
-              srcSet="https://naruto-official.com/index/section/ranking_scroll_sp.webp"
+              srcSet="/images/ranking_scroll_sp.webp"
               media="screen and (max-width: 767px)"
             />
             <img
               alt=""
               className="ranking-scroll-bg"
-              src="https://naruto-official.com/index/section/ranking_scroll.webp"
+              src="/images/ranking_scroll.webp"
             />
           </picture>
 
@@ -417,7 +417,7 @@ export default async function HomePage() {
             <Link className="portal-link" href="/anime">
               <div className="portal-link__thumb">
                 <img
-                  src="https://naruto-official.com/index/section/link_anime.webp"
+                  src="/images/link_anime.webp"
                   alt=""
                   className="portal-link__img"
                 />
@@ -441,7 +441,7 @@ export default async function HomePage() {
       >
         <div className="news-container">
           <div className="portal-links">
-            <Link className="portal-link" href="/about">
+            <Link className="portal-link" href="/about/story">
               <div className="portal-link__thumb">
                 <img
                   src="/images/story.jpg"
@@ -450,17 +450,17 @@ export default async function HomePage() {
                 />
               </div>
               <div className="portal-link__info story-info">
-                <p className="story-info__title">PEN TAU</p>
+                <p className="story-info__title">SEMUA</p>
                 <div className="story-info__row">
-                  <p className="story-info__sub">JEJAK</p>
+                  <p className="story-info__sub">ORANG</p>
                   <p className="story-info__ja">
-                    Hidup
+                    Tempat
                     <br />
-                    Gw?
+                    Cerita?
                   </p>
                 </div>
                 <span className="story-info__years">
-                  {settings.story_years ?? '2004-2026'}
+                  PUNYA
                 </span>
               </div>
             </Link>
@@ -499,10 +499,10 @@ export default async function HomePage() {
             
 
             <a
-              aria-label={`Follow akun Instagram ${settings.ig_handle ?? '@Ilhamz24_'}`}
+              aria-label={`Follow akun Instagram ${settings.ig_handle ?? '@milhm24'}`}
               rel="noreferrer noopener"
               target="_blank"
-              href={settings.ig_url ?? 'https://www.instagram.com/ilhamz24_/'}
+              href={settings.ig_url ?? 'https://www.instagram.com/milhm24/'}
               className="x-banner-link"
             >
               <div className="x-banner-btn">

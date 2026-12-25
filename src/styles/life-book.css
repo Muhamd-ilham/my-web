@@ -1,0 +1,1082 @@
+/* =========================================================
+   Tempat Curhat — Minimal Anime Diary 3D Flipbook
+   Route: /about/story (Pure Vanilla CSS)
+   ========================================================= */
+
+.lb-main {
+  --lb-primary: #38bdf8;
+  --lb-ink: #18181b;
+  --lb-muted: #71717a;
+  --lb-dark: #0d1114;
+  --lb-paper: #fbf8f3;
+  --lb-paper-line: rgba(56, 189, 248, 0.14);
+  --lb-paper-edge: #e7e0d4;
+  --lb-font-body: var(--font-geist), 'Geist', system-ui, sans-serif;
+  --lb-font-display: var(--font-bebas-neue), 'Bebas Neue', sans-serif;
+  --lb-font-jp: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: var(--lb-ink);
+  font-family: var(--lb-font-body);
+  overflow-x: clip;
+}
+
+.lb-bg-picture {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.lb-bg-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.lb-container {
+  width: 100%;
+  max-width: 1300px;
+  padding: 0 56px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+@media screen and (max-width: 1023px) {
+  .lb-container {
+    padding: 0 16px;
+  }
+}
+
+/* Header & Breadcrumb (Kompatibel dengan page.tsx yang ada) */
+.lb-hero-header {
+  position: relative;
+  padding-top: 124px;
+  margin-bottom: 22px;
+  z-index: 2;
+}
+
+.lb-hero-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.lb-stamp {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 26px 10px;
+  background: var(--lb-dark);
+  color: #ffffff;
+  border: 1.5px solid #000000;
+  box-shadow: 5px 5px 0 var(--lb-primary);
+}
+
+.lb-stamp-main {
+  font-family: var(--lb-font-display);
+  font-size: clamp(34px, 4.8vw, 56px);
+  line-height: 0.94;
+  letter-spacing: 0.04em;
+}
+
+.lb-stamp-sub {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--lb-primary);
+  letter-spacing: 0.05em;
+}
+
+.lb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.lb-breadcrumb-link {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--lb-ink);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.lb-breadcrumb-link:hover {
+  background: var(--lb-dark);
+  color: #ffffff;
+}
+
+.lb-breadcrumb-sep {
+  font-family: var(--lb-font-display);
+  font-size: 15px;
+  color: rgba(0, 0, 0, 0.4);
+  white-space: pre;
+}
+
+@media screen and (max-width: 767px) {
+  .lb-hero-header {
+    padding-top: 108px;
+    margin-bottom: 16px;
+  }
+
+  .lb-stamp {
+    padding: 9px 18px 8px;
+    box-shadow: 4px 4px 0 var(--lb-primary);
+  }
+}
+
+/* Shell Pembungkus Buku */
+.lb-shell {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(0, 0, 0, 0.14);
+  border-radius: 14px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.08);
+  padding: 18px 26px 22px;
+  margin-bottom: 84px;
+}
+
+@media screen and (max-width: 767px) {
+  .lb-shell {
+    padding: 14px 12px 18px;
+    border-radius: 12px;
+    margin-bottom: 56px;
+  }
+}
+
+/* Bar Atas Ringan */
+.lb-intro-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.lb-intro-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lb-vol-chip {
+  font-family: var(--lb-font-display);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: #0284c7;
+}
+
+.lb-intro-text {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #3f3f46;
+}
+
+.lb-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #0369a1;
+}
+
+.lb-hint-arrow {
+  display: inline-flex;
+  animation: lb-nudge-x 1.6s ease-in-out infinite;
+}
+
+.lb-hint-arrow--back {
+  animation: lb-nudge-left 1.6s ease-in-out infinite;
+}
+
+@keyframes lb-nudge-x {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
+@keyframes lb-nudge-left {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-4px); }
+}
+
+/* Switch Desktop / Mobile */
+.lb-desktop-wrap {
+  display: block;
+}
+
+.lb-mobile-wrap {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  .lb-desktop-wrap {
+    display: none;
+  }
+
+  .lb-mobile-wrap {
+    display: block;
+  }
+}
+
+/* =========================================================
+   Scroll Container (Penggerak Animasi Flip)
+   ========================================================= */
+.lb-scroller {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.7) rgba(0, 0, 0, 0.06);
+  padding-bottom: 10px;
+}
+
+.lb-scroller::-webkit-scrollbar {
+  height: 6px;
+}
+
+.lb-scroller::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 99px;
+}
+
+.lb-scroller::-webkit-scrollbar-thumb {
+  background: var(--lb-primary);
+  border-radius: 99px;
+}
+
+.lb-scroller--mobile {
+  scroll-snap-type: x mandatory;
+}
+
+.lb-scroller-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  pointer-events: none;
+}
+
+.lb-snap-mark {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  pointer-events: none;
+}
+
+.lb-sticky-stage {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 604px;
+  padding: 20px 0 26px;
+  perspective: 2400px;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.lb-sticky-stage--mobile {
+  min-height: 552px;
+  padding: 12px 0 18px;
+  perspective: 1700px;
+}
+
+/* =========================================================
+   DESKTOP 3D TWO-PAGE BOOK (> 767px)
+   ========================================================= */
+.lb-book {
+  position: relative;
+  width: min(94%, 920px);
+  height: 560px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@media screen and (max-width: 1023px) {
+  .lb-sticky-stage {
+    min-height: 528px;
+  }
+
+  .lb-book {
+    height: 492px;
+  }
+}
+
+.lb-spine-glow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 34px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.16),
+    rgba(0, 0, 0, 0.04) 40%,
+    rgba(0, 0, 0, 0.04) 60%,
+    rgba(0, 0, 0, 0.16)
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lb-sheet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.lb-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.lb-face--front {
+  transform: rotateY(0deg) translateZ(0.6px);
+  border-radius: 3px 12px 12px 3px;
+  box-shadow:
+    inset 18px 0 26px -18px rgba(0, 0, 0, 0.18),
+    10px 14px 26px rgba(0, 0, 0, 0.12),
+    3px 0 0 var(--lb-paper-edge),
+    5px 0 0 #d6cec0,
+    7px 0 0 rgba(0, 0, 0, 0.12);
+}
+
+.lb-face--back {
+  transform: rotateY(180deg) translateZ(0.6px);
+  border-radius: 12px 3px 3px 12px;
+  box-shadow:
+    inset -18px 0 26px -18px rgba(0, 0, 0, 0.18),
+    -10px 14px 26px rgba(0, 0, 0, 0.12),
+    -3px 0 0 var(--lb-paper-edge),
+    -5px 0 0 #d6cec0,
+    -7px 0 0 rgba(0, 0, 0, 0.12);
+}
+
+.lb-face-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.36), transparent 65%);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.lb-face--back .lb-face-shade {
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.36), transparent 65%);
+}
+
+/* =========================================================
+   KERTAS BUKU CURHAT (Ruled Notebook Anime Soft)
+   ========================================================= */
+.lb-paper {
+  background-color: var(--lb-paper);
+  background-image: linear-gradient(
+    to bottom,
+    transparent 25px,
+    var(--lb-paper-line) 26px
+  );
+  background-size: 100% 26px;
+  border: 1px solid rgba(24, 24, 27, 0.12);
+  color: var(--lb-ink);
+  padding: 28px 30px 18px;
+}
+
+.lb-face--front.lb-paper {
+  border-left: 1px solid rgba(24, 24, 27, 0.08);
+  padding-left: 34px;
+}
+
+.lb-face--back.lb-paper {
+  border-right: 1px solid rgba(24, 24, 27, 0.08);
+  padding-right: 34px;
+}
+
+/* Pita Pembatas Kecil di Ujung Kanan Atas Halaman (aksen subtle) */
+.lb-paper::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 26px;
+  width: 8px;
+  height: 22px;
+  background: rgba(56, 189, 248, 0.45);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.lb-face--back.lb-paper::after {
+  right: auto;
+  left: 26px;
+}
+
+/* =========================================================
+   STIKER DEKORATIF (Link Gambar Kucing, Awan, Karakter Anime)
+   ========================================================= */
+.lb-stickers-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.lb-stickers-layer--front {
+  z-index: 4;
+}
+
+.lb-sticker {
+  position: absolute;
+  width: var(--st-size, 76px);
+  max-width: 38%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  opacity: var(--st-opacity, 1);
+  transform: rotate(var(--st-rotate, 0deg)) scaleX(var(--st-flip, 1));
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.14));
+}
+
+.lb-sticker--float {
+  animation: lb-sticker-float 4s ease-in-out infinite;
+}
+
+@keyframes lb-sticker-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--st-rotate, 0deg)) scaleX(var(--st-flip, 1));
+  }
+  50% {
+    transform: translateY(-5px) rotate(var(--st-rotate, 0deg)) scaleX(var(--st-flip, 1));
+  }
+}
+
+/* Ornamen Doodle Halus Bawaan (Supaya halaman tetap hidup walau stiker kosong) */
+.lb-doodle {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  color: #18181b;
+  opacity: 0.085;
+  z-index: 0;
+}
+
+.lb-doodle--cloud-tr {
+  top: 28px;
+  right: 18px;
+  width: 68px;
+}
+
+.lb-doodle--cloud-bl {
+  bottom: 42px;
+  left: 16px;
+  width: 64px;
+}
+
+.lb-doodle--moon-tr {
+  top: 26px;
+  right: 22px;
+  width: 44px;
+  color: #0284c7;
+  opacity: 0.16;
+}
+
+.lb-doodle--sparkles-tl {
+  top: 24px;
+  left: 18px;
+  width: 30px;
+  color: #0284c7;
+  opacity: 0.22;
+}
+
+.lb-doodle--paw-br {
+  bottom: 42px;
+  right: 22px;
+  width: 40px;
+  transform: rotate(-14deg);
+}
+
+.lb-cover .lb-doodle {
+  color: var(--lb-primary);
+  opacity: 0.22;
+}
+
+/* =========================================================
+   SAMPUL DEPAN & BELAKANG (Minimal Anime Light Novel / Diary)
+   ========================================================= */
+.lb-cover {
+  background-color: var(--lb-dark);
+  background-image:
+    radial-gradient(circle at 75% 22%, rgba(56, 189, 248, 0.16), transparent 46%),
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.2px);
+  background-size: 100% 100%, 16px 16px;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 28px 30px 26px;
+  justify-content: space-between;
+}
+
+.lb-cover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 14px;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.06),
+    rgba(56, 189, 248, 0.35) 55%,
+    rgba(0, 0, 0, 0.35)
+  );
+  z-index: 2;
+}
+
+.lb-cover--back::before {
+  left: auto;
+  right: 0;
+  background: linear-gradient(
+    to left,
+    rgba(255, 255, 255, 0.06),
+    rgba(56, 189, 248, 0.35) 55%,
+    rgba(0, 0, 0, 0.35)
+  );
+}
+
+.lb-cover-top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: rgba(244, 244, 245, 0.72);
+  text-transform: uppercase;
+}
+
+.lb-cover--back .lb-cover-top {
+  padding-left: 0;
+  padding-right: 14px;
+}
+
+.lb-cover-vol {
+  color: var(--lb-primary);
+  font-weight: 700;
+}
+
+.lb-cover-center {
+  position: relative;
+  z-index: 3;
+  padding-left: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 1;
+  justify-content: center;
+}
+
+.lb-cover-title-row {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lb-cover-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--lb-primary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.lb-cover-title {
+  margin: 0;
+  font-family: var(--lb-font-display);
+  font-size: clamp(46px, 4.8vw, 60px);
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+  color: #f8fafc;
+}
+
+.lb-cover-jp-vert {
+  font-family: var(--lb-font-jp);
+  writing-mode: vertical-rl;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: rgba(244, 244, 245, 0.68);
+  padding-top: 4px;
+  line-height: 1;
+}
+
+/* Optional Cover Illustration (tanpa frame kotak kaku) */
+.lb-cover-art-wrap {
+  width: 100%;
+  max-height: 180px;
+  border-radius: 10px;
+  overflow: hidden;
+  opacity: 0.94;
+}
+
+.lb-cover-art-img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.lb-cover-rule {
+  width: 44px;
+  height: 2px;
+  background: var(--lb-primary);
+}
+
+.lb-cover-subtitle {
+  margin: 0;
+  max-width: 290px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #cbd5e1;
+  font-style: italic;
+}
+
+.lb-cover-bottom {
+  position: relative;
+  z-index: 3;
+  padding-left: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+  color: rgba(226, 232, 240, 0.8);
+}
+
+.lb-cover-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--lb-primary);
+  font-weight: 600;
+}
+
+/* Sampul Belakang */
+.lb-back-body {
+  position: relative;
+  z-index: 3;
+  padding-right: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  justify-content: center;
+}
+
+.lb-back-jp {
+  font-family: var(--lb-font-jp);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: var(--lb-primary);
+}
+
+.lb-back-title {
+  margin: 0;
+  font-family: var(--lb-font-display);
+  font-size: 36px;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.lb-back-desc {
+  margin: 0;
+  max-width: 300px;
+  font-size: 13.2px;
+  line-height: 1.75;
+  color: #cbd5e1;
+}
+
+.lb-back-footer {
+  position: relative;
+  z-index: 3;
+  padding-right: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  color: rgba(226, 232, 240, 0.72);
+}
+
+.lb-back-mark {
+  text-align: right;
+}
+
+.lb-back-mark strong {
+  display: block;
+  font-family: var(--lb-font-display);
+  font-size: 19px;
+  color: var(--lb-primary);
+  letter-spacing: 0.08em;
+}
+
+/* =========================================================
+   ISI HALAMAN CURHAT (Murni Teks Mengalir, Tanpa Kotak/Balon)
+   ========================================================= */
+.lb-entry {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  z-index: 2;
+}
+
+.lb-entry-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(24, 24, 27, 0.14);
+}
+
+.lb-entry-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #0284c7;
+  text-transform: uppercase;
+}
+
+.lb-entry-jp {
+  font-family: var(--lb-font-jp);
+  font-size: 11px;
+  color: var(--lb-muted);
+  letter-spacing: 0.1em;
+}
+
+.lb-entry-title {
+  margin: 0 0 14px;
+  font-family: var(--lb-font-display);
+  font-size: clamp(27px, 2.7vw, 33px);
+  line-height: 1.02;
+  letter-spacing: 0.03em;
+  color: var(--lb-ink);
+}
+
+.lb-entry-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.lb-entry-p {
+  margin: 0;
+  font-size: 13.7px;
+  line-height: 1.88;
+  color: #27272a;
+  font-weight: 400;
+}
+
+/* Kutipan miring langsung di atas kertas (tanpa kotak/border samping) */
+.lb-entry-quote {
+  margin: 6px 0 0;
+  font-size: 13.4px;
+  line-height: 1.75;
+  color: #0369a1;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Ilustrasi opsional tanpa kotak kaku */
+.lb-entry-img-wrap {
+  margin: 4px 0 2px;
+  display: flex;
+  justify-content: center;
+}
+
+.lb-entry-img-wrap--right {
+  justify-content: flex-end;
+}
+
+.lb-entry-img {
+  max-width: 100%;
+  max-height: 145px;
+  object-fit: cover;
+  border-radius: 8px;
+  opacity: 0.94;
+}
+
+/* Halaman Awal (Preface) */
+.lb-preface-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding-bottom: 18px;
+}
+
+.lb-preface-sign {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #52525b;
+  letter-spacing: 0.04em;
+}
+
+/* Halaman Penutup Sementara */
+.lb-outro-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  padding: 12px 10px 20px;
+}
+
+.lb-outro-jp {
+  font-family: var(--lb-font-jp);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--lb-ink);
+  margin: 0;
+}
+
+.lb-outro-title {
+  margin: 0;
+  font-family: var(--lb-font-display);
+  font-size: 24px;
+  letter-spacing: 0.08em;
+  color: #0284c7;
+}
+
+.lb-outro-text {
+  margin: 0;
+  max-width: 300px;
+  font-size: 13.5px;
+  line-height: 1.82;
+  color: #3f3f46;
+}
+
+.lb-outro-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.lb-outro-link {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--lb-ink);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid var(--lb-primary);
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.lb-outro-link:hover {
+  color: #0284c7;
+  border-color: var(--lb-ink);
+}
+
+/* Footer Nomor Halaman Tipis */
+.lb-entry-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  margin-top: 8px;
+  border-top: 1px solid rgba(24, 24, 27, 0.1);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--lb-muted);
+}
+
+.lb-entry-num {
+  font-family: var(--lb-font-display);
+  font-size: 14px;
+  color: var(--lb-ink);
+  letter-spacing: 0.08em;
+}
+
+/* =========================================================
+   MOBILE 3D SINGLE-PAGE FLIPBOOK (<= 767px)
+   ========================================================= */
+.lb-mobile-stage {
+  position: relative;
+  width: min(96%, 430px);
+  height: 528px;
+  transform-style: preserve-3d;
+}
+
+.lb-m-card {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  border-radius: 4px 12px 12px 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    6px 10px 22px rgba(0, 0, 0, 0.14),
+    3px 0 0 var(--lb-paper-edge),
+    5px 0 0 rgba(0, 0, 0, 0.1);
+  will-change: transform, opacity;
+}
+
+.lb-m-card.lb-paper {
+  padding: 22px 22px 16px;
+}
+
+.lb-m-card.lb-cover {
+  padding: 22px 22px 20px;
+}
+
+@media screen and (max-width: 767px) {
+  .lb-sticker {
+    width: calc(var(--st-size, 76px) * 0.68);
+  }
+
+  .lb-entry-title {
+    font-size: 27px;
+    margin-bottom: 12px;
+  }
+
+  .lb-entry-p {
+    font-size: 13.4px;
+    line-height: 1.82;
+  }
+
+  .lb-cover-title {
+    font-size: 46px;
+  }
+}
+
+/* Indikator Scroll & Progres Bawah */
+.lb-scroll-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.lb-status-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: #3f3f46;
+  white-space: nowrap;
+}
+
+.lb-progress-track {
+  flex: 1;
+  min-width: 110px;
+  max-width: 280px;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.lb-progress-fill {
+  height: 100%;
+  background: var(--lb-primary);
+  border-radius: 99px;
+}
+
+.lb-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #0369a1;
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 767px) {
+  .lb-scroll-meta {
+    gap: 10px;
+  }
+
+  .lb-progress-track {
+    order: 3;
+    max-width: none;
+    flex: 1 0 100%;
+  }
+}

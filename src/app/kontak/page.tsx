@@ -39,21 +39,7 @@ export default function KontakPage() {
               </div>
             </header>
 
-            <div className="sp-breadcrumb-wrap">
-              <nav className="sp-breadcrumb" aria-label="Breadcrumb">
-                <span className="sp-breadcrumb-item">
-                  <Link className="sp-breadcrumb-link" href="/">
-                    Beranda
-                  </Link>
-                </span>
-                <span className="sp-breadcrumb-item">
-                  <span className="sp-breadcrumb-sep"> / </span>
-                  <Link className="sp-breadcrumb-link" href="/kontak">
-                    Kontak
-                  </Link>
-                </span>
-              </nav>
-            </div>
+            
           </div>
         </div>
       </div>

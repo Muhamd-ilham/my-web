@@ -133,11 +133,15 @@ export default async function AnimePage() {
       <div className="sp-hero-header">
         <div className="sp-container">
           <div className="sp-hero-row">
-            <header>
-              <div className="sp-brush-wrap">
-               
-              </div>
-            </header>
+             <header>
+  <div className="sp-brush-wrap">
+    <img
+      src="/images/ANIME.webp"
+      alt="Buku Pilihan"
+      className="sp-brush-img"
+    />
+  </div>
+</header>
 
             <div className="sp-breadcrumb-wrap">
               <nav className="sp-breadcrumb" aria-label="Breadcrumb">

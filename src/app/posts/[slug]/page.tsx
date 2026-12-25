@@ -468,7 +468,7 @@ export default async function PostDetailPage({ params }: PageProps) {
                 {/* Tengah: Gambar karakter (bisa diganti dengan aset custom sendiri) */}
                 <div className="pd-bottom-chara">
                   <img
-                    src="https://naruto-official.com/common/news/naruto/img_chara.webp"
+                    src="/images/bertiga.webp"
                     alt=""
                   />
                 </div>

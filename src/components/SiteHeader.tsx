@@ -59,7 +59,7 @@ export default function SiteHeader() {
       >
         <Link className="header-logo" href="/" onClick={closeMenu}>
           <img
-            src="https://naruto-official.com/common/logo_ja.webp"
+            src="/images/site.webp"
             alt="mhmdilham.my.id"
             className="header-logo__img"
           />
@@ -202,7 +202,7 @@ export default function SiteHeader() {
                   href="/"
                   onClick={closeMenu}
                 >
-                  Halaman Utama
+                  Home
                 </Link>
                 <Link
                   tabIndex={menuOpen ? 0 : -1}
@@ -250,7 +250,7 @@ export default function SiteHeader() {
                   href="/about"
                   onClick={closeMenu}
                 >
-                  <span className="menu-naruto-en">ILHAM</span>
+                  <span className="menu-naruto-en">About us</span>
                   <span className="menu-naruto-ja">siapa sih?</span>
                 </Link>
                 <Link
@@ -259,11 +259,8 @@ export default function SiteHeader() {
                   href="/about"
                   onClick={closeMenu}
                 >
-                  <span className="menu-sublink__branch" />
-                  <span className="menu-sublink__text">
-                    Jejak Hidup{' '}
-                    <span className="menu-sublink__subtitle">2004–2026</span>
-                  </span>
+                  
+                  
                 </Link>
               </div>
 
@@ -331,10 +328,10 @@ export default function SiteHeader() {
                   <Link
                     tabIndex={menuOpen ? 0 : -1}
                     className="menu-link"
-                    href="/story"
+                    href="/about/story"
                     onClick={closeMenu}
                   >
-                    Halaman Spesial
+                    Buku Curhat
                   </Link>
                 </div>
               </div>
@@ -351,7 +348,7 @@ export default function SiteHeader() {
                     href="/story"
                     onClick={closeMenu}
                   >
-                    Halaman Spesial
+                    Buku Curhat
                   </Link>
                 </div>
               </div>

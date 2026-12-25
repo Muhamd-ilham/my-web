@@ -4,8 +4,8 @@ import SiteHeader from '@/components/SiteHeader';
 import '@/styles/portal.css'; // sesuaikan jika CSS kamu ada di ./globals.css
 
 export const metadata: Metadata = {
-  title: 'mhmdilham.my.id — Portal & Catatan Muhammad Ilham',
-  description: 'Seluruh isi situs ini adalah curhatan dari lubuk hati yang paling dalam.',
+  title: 'Muhammad Ilham | Catatan & Ruang Pribadi',
+description: 'Situs pribadi Muhammad Ilham. Berisi tulisan, cerita sehari-hari, daftar bacaan, dan catatan seputar hal yang lagi ditekuni.',
 };
 
 export default function RootLayout({
